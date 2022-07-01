@@ -19,9 +19,12 @@ import { onError, onSuccess } from '@api/utils/response';
 
 export const COLUMNS: 'columns' = 'columns';
 export const DOWNLOADS: 'downloads' = 'downloads';
+export const FEATURES: 'features' = 'features';
 export const FEATURE_SETS: 'feature_sets' = 'feature_sets';
 export const FEATURE_SET_VERSIONS: 'feature_set_versions' = 'feature_set_versions';
-export const FEATURES: 'features' = 'features';
+export const KERNELS: 'kernels' = 'kernels';
+export const KERNEL_ACTION_INTERRUPT: 'interrupt' = 'interrupt';
+export const KERNEL_ACTION_RESTART: 'restart' = 'restart';
 export const PIPELINES: 'pipelines' = 'pipelines';
 export const STATUS: 'status' = 'status';
 export const TRANSFORMER_ACTIONS: 'transformer_actions' = 'transformer_actions';
@@ -31,10 +34,13 @@ export const VERSIONS: 'versions' = 'versions';
 const RESOURCES: any[][] = [
   [COLUMNS, FEATURE_SETS],
   [DOWNLOADS, FEATURE_SETS],
-  [VERSIONS, FEATURE_SETS],
   [FEATURE_SETS],
+  [KERNELS],
+  [KERNEL_ACTION_INTERRUPT, KERNELS],
+  [KERNEL_ACTION_RESTART, KERNELS],
   [PIPELINES],
   [STATUS],
+  [VERSIONS, FEATURE_SETS],
 ];
 
 const apis: any = {};
