@@ -20,4 +20,4 @@ set -- "${POSITIONAL[@]}" # restore positional parameters
 
 : "${PROJECT:="default_repo"}"
 
-docker-compose run server python mage_ai/command_line.py init $PROJECT
+PROJECT_PATH=$PROJECT docker-compose run server python mage_ai/command_line.py init $PROJECT
