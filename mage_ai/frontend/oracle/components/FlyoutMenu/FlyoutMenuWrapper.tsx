@@ -8,6 +8,7 @@ type FlyoutMenuWrapperProps = {
 
 function FlyoutMenuWrapper({
   children,
+  compact,
   items,
   open,
   onClickOutside,
@@ -19,11 +20,15 @@ function FlyoutMenuWrapper({
       onClickOutside={onClickOutside}
       open
     >
-      <div style={{ position: 'relative' }}>
+      <div style={{
+        position: 'relative',
+        zIndex: 100,
+      }}>
         <div ref={parentRef}>
           {children}
         </div>
         <FlyoutMenu
+          compact={compact}
           items={items}
           onClickCallback={onClickOutside}
           open={open}
