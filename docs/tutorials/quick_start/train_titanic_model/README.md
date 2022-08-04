@@ -17,12 +17,12 @@ follow [this guide](use_completed_pipeline.md).
 ## Table of contents
 
 1. [Setup](#1-setup)
-2. [Create new pipeline](#2-create-new-pipeline)
-3. [Play around with scratchpad](#3-play-around-with-scratchpad)
-4. [Load data](#4-load-data)
-5. [Transform data](#5-transform-data)
-6. [Train model](#6-train-model)
-7. [Run pipeline](#7-run-pipeline)
+1. [Create new pipeline](#2-create-new-pipeline)
+1. [Play around with scratchpad](#3-play-around-with-scratchpad)
+1. [Load data](#4-load-data)
+1. [Transform data](#5-transform-data)
+1. [Train model](#6-train-model)
+1. [Run pipeline](#7-run-pipeline)
 
 ## 1. Setup
 
