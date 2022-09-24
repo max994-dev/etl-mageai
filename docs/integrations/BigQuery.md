@@ -6,6 +6,8 @@
   height="200"
 />
 
+<br />
+
 ## Add credentials in `io_config.yaml`
 
 Before you begin, you’ll need to create a service account key. Please read Google Cloud’s [documentation](https://cloud.google.com/iam/docs/creating-managing-service-account-keys)
