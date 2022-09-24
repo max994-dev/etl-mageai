@@ -6,13 +6,7 @@
   height="200"
 />
 
-1. Add credentials in `io_config.yaml` file.
-1. Use SQL block
-1. Use Python block
-
-<br />
-
-## Add credentials to Mage
+## Add credentials in `io_config.yaml`
 
 Before you begin, you’ll need to create a service account key. Please read Google Cloud’s [documentation](https://cloud.google.com/iam/docs/creating-managing-service-account-keys)
 on how to create that.
@@ -80,12 +74,6 @@ if 'data_loader' not in globals():
 
 @data_loader
 def load_data_from_big_query(**kwargs) -> DataFrame:
-    """
-    Template for loading data from a BigQuery warehouse.
-    Specify your configuration settings in 'io_config.yaml'.
-
-    Docs: https://github.com/mage-ai/mage-ai/blob/master/docs/blocks/data_loading.md#bigquery
-    """
     query = 'SELECT 1'
     config_path = path.join(get_repo_path(), 'io_config.yaml')
     config_profile = 'default'
