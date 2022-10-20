@@ -9,13 +9,13 @@ class PostgreSQL(Connection):
         host: str,
         password: str,
         username: str,
-        port: int = 5432,
+        port: int = None,
     ):
         super().__init__()
         self.database = database
         self.host = host
         self.password = password
-        self.port = port
+        self.port = port or 5432
         self.username = username
 
     def build_connection(self):
