@@ -1,6 +1,6 @@
 from datetime import datetime
 from mage_integrations.connections.mysql import MySQL as MySQLConnection
-from mage_integrations.sources.mysql.utils import build_comparison_statement
+from mage_integrations.sources.mysql.utils import column_type_mapping
 from mage_integrations.sources.base import Source, main
 from mage_integrations.sources.catalog import Catalog, CatalogEntry
 from mage_integrations.sources.constants import (
@@ -16,6 +16,7 @@ from mage_integrations.sources.constants import (
     REPLICATION_METHOD_FULL_TABLE,
     UNIQUE_CONFLICT_METHOD_UPDATE,
 )
+from mage_integrations.sources.sql.utils import build_comparison_statement
 from mage_integrations.sources.utils import get_standard_metadata
 from mage_integrations.utils.dictionary import group_by
 from mage_integrations.utils.schema_helpers import extract_selected_columns
@@ -174,6 +175,7 @@ FROM {table_name}"""
                             col,
                             val,
                             stream.schema.to_dict()['properties'],
+                            column_type_mapping,
                             operator='>',
                         ),
                     )
@@ -181,7 +183,14 @@ FROM {table_name}"""
             if query:
                 for col, val in query.items():
                     if col in columns:
-                        where_statements.append(build_comparison_statement(col, val, stream.schema.to_dict()['properties']))
+                        where_statements.append(
+                            build_comparison_statement(
+                                col,
+                                val,
+                                stream.schema.to_dict()['properties'],
+                                column_type_mapping,
+                            )
+                        )
 
             if where_statements:
                 where_statement = ' AND '.join(where_statements)
