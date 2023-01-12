@@ -1,4 +1,5 @@
 from botocore.config import Config
+from collections import Counter
 from mage_integrations.sources.base import Source, main
 from mage_integrations.sources.constants import (
     COLUMN_TYPE_ARRAY,
@@ -38,7 +39,7 @@ class AmazonS3(Source):
 
     def build_client(self):
         config = Config(
-           retries = {
+           retries={
               'max_attempts': 10,
               'mode': 'standard',
            },
@@ -124,7 +125,6 @@ class AmazonS3(Source):
 
         return Catalog(streams)
 
-
     def load_data(
         self,
         *args,
@@ -166,6 +166,7 @@ class AmazonS3(Source):
             df = pd.read_csv(io.BytesIO(obj['Body'].read()))
 
         return df
+
 
 if __name__ == '__main__':
     main(AmazonS3)
