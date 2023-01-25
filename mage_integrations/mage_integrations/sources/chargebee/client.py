@@ -4,6 +4,7 @@ import backoff
 import requests
 import singer
 
+
 LOGGER = singer.get_logger()
 
 REQUEST_TIMEOUT = 300
