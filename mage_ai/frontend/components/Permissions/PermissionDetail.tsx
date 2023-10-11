@@ -179,7 +179,7 @@ function PermissionDetail({
             setObjectAttributesStateWithMapping(
               objectServer,
               objectServer?.roles,
-              objectServer?.users
+              objectServer?.users,
             );
 
             if (!permission) {
@@ -250,7 +250,6 @@ function PermissionDetail({
       ),
     },
   );
-
 
   const access = useMemo(() => objectAttributes?.access || 0, [objectAttributes]);
   const buildAccessMemo = useCallback((
@@ -812,6 +811,7 @@ function PermissionDetail({
           </Panel>
 
           <Spacing mb={UNITS_BETWEEN_SECTIONS} />
+
           <Panel noPadding>
             <Spacing p={PADDING_UNITS}>
               <FlexContainer
@@ -946,7 +946,7 @@ function PermissionDetail({
       <FlexContainer>
         <Button
           beforeIcon={<Save />}
-          disabled={!attributesTouched || isEmptyObject(attributesTouched)}
+          disabled={!attributesTouched || !Object.keys(attributesTouched)?.length}
           loading={isLoadingMutateObject}
           // @ts-ignore
           onClick={() => mutateObject({
