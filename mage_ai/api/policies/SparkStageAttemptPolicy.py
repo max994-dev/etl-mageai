@@ -10,6 +10,7 @@ class SparkStageAttemptPolicy(BasePolicy):
 
 SparkStageAttemptPolicy.allow_actions(
     [
+        OperationType.DETAIL,
         OperationType.LIST,
     ],
     scopes=[
@@ -25,6 +26,7 @@ SparkStageAttemptPolicy.allow_read(
         OauthScope.CLIENT_PRIVATE,
     ],
     on_action=[
+        OperationType.DETAIL,
         OperationType.LIST,
     ],
     condition=lambda policy: policy.has_at_least_viewer_role(),
