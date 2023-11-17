@@ -2,23 +2,22 @@ import React, { useMemo } from 'react';
 import { useRouter } from 'next/router';
 
 import KeyboardShortcutButton from '@oracle/elements/Button/KeyboardShortcutButton';
-import api from '@api';
 import { GoogleIcon } from '@oracle/icons';
-import { OauthProviderEnum } from '@interfaces/OauthType';
+import { SignInProps } from './constants';
 import { UNIT } from '@oracle/styles/units/spacing';
 import { queryFromUrl } from '@utils/url';
 import { set } from '@storage/localStorage';
 
+type GoogleSignInProps = {} & SignInProps;
 
-function GoogleSignIn() {
+function GoogleSignIn({
+  oauthResponse,
+}: GoogleSignInProps) {
   const router = useRouter();
-  const { data: dataOauthGoogle } = api.oauths.detail(OauthProviderEnum.GOOGLE, {
-    redirect_uri: typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : '',
-  });
   const {
     url: googleOauthUrl,
     redirect_query_params: redirectQueryParams = {},
-  } = useMemo(() => dataOauthGoogle?.oauth || {}, [dataOauthGoogle]);
+  } = useMemo(() => oauthResponse || {}, [oauthResponse]);
 
   return (
     <>
