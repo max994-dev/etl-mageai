@@ -2,6 +2,7 @@ from mage_ai.api.oauth_scope import OauthScope
 from mage_ai.api.operations.constants import OperationType
 from mage_ai.api.policies.BasePolicy import BasePolicy
 from mage_ai.api.presenters.PipelineExecutionFrameworkPresenter import (
+    WRITEABLE_ATTRIBUTES,
     PipelineExecutionFrameworkPresenter,
 )
 from mage_ai.orchestration.constants import Entity
@@ -93,19 +94,7 @@ PipelineExecutionFrameworkPolicy.allow_write(
 )
 
 PipelineExecutionFrameworkPolicy.allow_write(
-    [
-        'block',
-        'blocks',
-        'description',
-        'execution_framework',
-        'name',
-        'pipelines',
-        'settings',
-        'tags',
-        'type',
-        'uuid',
-        'variables',
-    ],
+    WRITEABLE_ATTRIBUTES,
     on_action=[
         OperationType.UPDATE,
     ],
